@@ -8,7 +8,7 @@ public class Library implements LibraryDesk {
     public void addBook(String title) {
         Book book = books.get(title);
         if (book == null) {
-            book = new Book(title);
+            book = new Book(title, 0, false);
             books.put(title, book);
         }
         book.copies++;
@@ -69,8 +69,18 @@ public class Library implements LibraryDesk {
     }
 
     @Repeat(1)
+    protected void giveToReader(Reader reader, Book book) {
+        System.out.printf("Читатель %s получает книгу «%s»%n", reader, book);
+    }
+
+    @Repeat(1)
     private void rememberCard(int number) {
         System.out.printf("Оформлен читательский билет №%d%n", number);
+    }
+
+    @Repeat(1)
+    private void reserve(Reader reader) {
+        System.out.printf("Для читателя %s зарезервирована книга%n", reader);
     }
 
     @Repeat(2)
@@ -82,18 +92,5 @@ public class Library implements LibraryDesk {
         }
         book.condition = mark;
         System.out.printf("Состояние книги «%s» отмечено как «%s»%n", title, mark);
-    }
-
-    private static final class Book {
-        private final String title;
-        private int copies;
-        private int onShelf;
-        private int shelf = 1;
-        private boolean isRare;
-        private char condition = 'Н';
-
-        private Book(String title) {
-            this.title = title;
-        }
     }
 }
